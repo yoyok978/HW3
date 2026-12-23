@@ -75,14 +75,12 @@ public class Polynomial {
      */
     public Polynomial adds(Polynomial polynomial) {
         int newLen = Math.max(coefficients.length, polynomial.coefficients.length);
-        int minLen = Math.min(coefficients.length, polynomial.coefficients.length);
         double[] newCoefficients = new double[newLen];
-        for (int i = 0; i < minLen; i++) {
-            newCoefficients[i] = coefficients[i];
-        }
+
         for (int i = 0; i < newLen; i++) {
-            newCoefficients[i] += polynomial.coefficients[i];
+            newCoefficients[i] = getCoefficient(i) + polynomial.getCoefficient(i);
         }
+
         return new Polynomial(newCoefficients);
     }
 
