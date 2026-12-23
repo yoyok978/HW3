@@ -76,7 +76,7 @@ public class Polynomial {
     public Polynomial adds(Polynomial polynomial) {
         int newLen = Math.max(coefficients.length, polynomial.coefficients.length);
         int minLen = Math.min(coefficients.length, polynomial.coefficients.length);
-        double[] newCoefficients = new double[newLen + 1];
+        double[] newCoefficients = new double[newLen];
         for (int i = 0; i < minLen; i++) {
             newCoefficients[i] = coefficients[i];
         }
