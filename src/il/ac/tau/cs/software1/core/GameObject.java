@@ -13,7 +13,6 @@ public abstract class GameObject {
 	protected TransformComponent transformComponent = new TransformComponent();
 	protected VelocityComponent velocityComponent = new VelocityComponent();
 
-	// TODO (Question 11): add a private field that holds the components of this object
 	private ArrayList<IComponent> components = new ArrayList<>();
 
 	private boolean shouldDelete = false;
@@ -42,7 +41,7 @@ public abstract class GameObject {
 	public <T extends IComponent> T getComponent(Class<T> type) {
 		for (IComponent component : components) {
 			if (type.isInstance(component)) {
-				return (T) component;
+				return type.cast(component);
 			}
 		}
 		return null;

@@ -103,7 +103,8 @@ public class Polynomial {
     public double computePolynomial(double x) {
         double sum = 0.0;
         for (int i = 0; i < coefficients.length; i++) {
-            sum += coefficients[i] * Math.pow(x, i);
+            if (coefficients[i] != 0)
+                sum += coefficients[i] * Math.pow(x, i);
         }
         return sum;
     }

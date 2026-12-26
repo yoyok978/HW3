@@ -15,7 +15,7 @@ public class GameObjects {
 		ArrayList<T> objs = new ArrayList<>();
 		for (GameObject obj : objects) {
 			if (type.isInstance(obj)) {
-				objs.add((T) obj);
+				objs.add(type.cast(obj));
 			}
 		}
 		return objs;

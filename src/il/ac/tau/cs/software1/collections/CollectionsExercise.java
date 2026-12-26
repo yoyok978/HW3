@@ -55,7 +55,8 @@ public class CollectionsExercise {
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
 		List<Integer> newLst = new ArrayList<>(lst);
-		newLst.sort((a, b) -> Double.compare(Math.cos(a % p), Math.cos(b % p)));
+		Collections.sort(newLst, (a, b) ->
+				Double.compare(Math.cos(a % p), Math.cos(b % p)));
 		return newLst;
 	}
 }
